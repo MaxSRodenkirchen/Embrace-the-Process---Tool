@@ -15,73 +15,69 @@ let moreFunctionsButton;
 let moreFunctions = false;
 
 function setupSidebar() {
-  const title = createP("MIRROR DRAW TOOL");
-  title.parent("sidebar");
-  
-    const desc = createP("Draw with your mouse and edit text in. Changing any parameters will erase anything! It's a destructive process on purpose. Don't fear to delete stuff. You can always save an image.");
-  desc.parent("sidebar");
-  
-  titleInput = createInput('Embrace the Process');
-  titleInput.parent("sidebar");
-  titleInput.changed(()=>drawTitle());
-  
-  addTitle = createButton("Add Title Text");
-  addTitle.parent("sidebar");
-  addTitle.mousePressed(()=>{
-    drawTitle()
-  });
-  
-  
-  footerInput = createInput('Limitation leads into Creativity');
-  footerInput.parent("sidebar");
-    footerInput.changed(()=>drawFooter());
+  // const title = createP("MIRROR DRAW TOOL");
+  // title.parent("sidebar");
 
-  
+  // const desc = createP("Draw with your mouse and edit text in. Changing any parameters will erase anything! It's a destructive process on purpose. Don't fear to delete stuff. You can always save an image.");
+  // desc.parent("sidebar");
+
+  titleInput = createInput("Embrace the Process");
+  titleInput.parent("1");
+  titleInput.changed(() => drawTitle());
+
+  addTitle = createButton("");
+  addTitle.parent("1");
+  addTitle.class("addButton");
+  addTitle.mousePressed(() => {
+    drawTitle();
+  });
+
+  footerInput = createInput("Limitation leads into Creativity");
+  footerInput.parent("sidebar");
+  footerInput.changed(() => drawFooter());
+
   addFooter = createButton("Add Footer Text");
   addFooter.parent("sidebar");
-  addFooter.mousePressed(()=>{
-    drawFooter()
+  addFooter.mousePressed(() => {
+    drawFooter();
   });
-  
-  gridSlider = createSlider(0.1,width,5);
+
+  gridSlider = createSlider(0.1, width, 5);
   gridSlider.parent("sidebar");
-  
-let r = floor(random(255));
-let g = floor(random(255));
-let b = floor(random(255));
 
-colorPicker1 = createColorPicker(`rgb(${r},${g},${b})`);
-colorPicker1.parent("sidebar");
-  
-r = floor(random(255));
-g = floor(random(255));
-b = floor(random(255));
-colorPicker2 = createColorPicker(`rgb(${r},${g},${b})`);
-colorPicker2.parent("sidebar");
+  let r = floor(random(255));
+  let g = floor(random(255));
+  let b = floor(random(255));
 
-  minSize = createSlider(1,10,2);
+  colorPicker1 = createColorPicker(`rgb(${r},${g},${b})`);
+  colorPicker1.parent("sidebar");
+
+  r = floor(random(255));
+  g = floor(random(255));
+  b = floor(random(255));
+  colorPicker2 = createColorPicker(`rgb(${r},${g},${b})`);
+  colorPicker2.parent("sidebar");
+
+  minSize = createSlider(1, 10, 2);
   minSize.parent("sidebar");
-  maxSize = createSlider(1,500,80);
+  maxSize = createSlider(1, 500, 80);
   maxSize.parent("sidebar");
-  
+
   switchShape = createButton("Switch Shape");
   switchShape.parent("sidebar");
-  switchShape.mousePressed(()=>{
+  switchShape.mousePressed(() => {
     switchShape = !switchShape;
-  })
-  
+  });
 
-  
   mirrorMode = createSelect("Mirror Mode");
   mirrorMode.parent("sidebar");
-    mirrorMode.option("Mirror X+Y");
+  mirrorMode.option("Mirror X+Y");
 
   mirrorMode.option("Mirror X");
   mirrorMode.option("Mirror Y");
-  mirrorMode.changed(()=>{
-    
+  mirrorMode.changed(() => {
     newCanvas();
-  })
+  });
 
   formatSelect = createSelect("Format Select");
   formatSelect.parent("sidebar");
@@ -126,25 +122,22 @@ colorPicker2.parent("sidebar");
   turnButton.mousePressed(() => {
     turnCanvas();
   });
-  
+
   clearCanvas = createButton("Clear Canvas");
   clearCanvas.parent("sidebar");
   clearCanvas.mousePressed(() => {
     setBackground();
   });
-  
+
   saveButton = createButton("Save Image");
   saveButton.parent("sidebar");
-  saveButton.mousePressed(()=>{
-        saveCanvas(cnv, "A MIRROR IMAGE", "png");
+  saveButton.mousePressed(() => {
+    saveCanvas(cnv, "A MIRROR IMAGE", "png");
+  });
 
-  })
-  
   moreFunctionsButton = createButton("Do you really need more functions?");
   moreFunctionsButton.parent("sidebar");
-  moreFunctionsButton.mousePressed(()=>{
+  moreFunctionsButton.mousePressed(() => {
     moreFunctions = !moreFunctions;
-  })
-  
-
+  });
 }
